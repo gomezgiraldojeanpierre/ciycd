@@ -1,18 +1,33 @@
-name: Hola Actions
+name: CI
 
 on:
   push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
-  hola:
+  quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Saludar
-        run: echo 'Hola desde GitHub Actions'
-      - name: Fallo controlado
-        run: exit 1
-      - name: Mostrar fecha
-        run: date
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Ejecutar lint
+        run: npm run lint
+      - name: Comprobar formato
+        run: npm run format:check
+      - name: Ejecutar tests unitarios
+        run: npm run test:unit
+      # TODO: tres steps distintos: lint, format:check y test:unit
