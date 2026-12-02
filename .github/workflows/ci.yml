@@ -28,6 +28,6 @@ jobs:
         run: npm run lint
       - name: Comprobar formato
         run: npm run format:check
-      - name: Ejecutar tests unitarios
+      - name:Ejecutar tests unitarios
         run: npm run test:unit
       # TODO: tres steps distintos: lint, format:check y test:unit
