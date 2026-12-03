@@ -14,5 +14,5 @@ test("completa tarea y da 404 para la inexistente", async () => {
   const service = createService(memoryRepository());
   const created = await service.create({ title: "Probar" });
   assert.equal((await service.complete(created.id)).done, true);
-  await assert.rejects(() => service.complete(987), /no encontrada/);
+  await assert.rejects(() => service.complete(97), /no encontrada/);
 });

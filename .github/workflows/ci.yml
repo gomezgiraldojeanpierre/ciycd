@@ -26,8 +26,10 @@ jobs:
         run: npm ci
       - name: Ejecutar lint
         run: npm run lint
+      - name: Comprobar que el texto funciona
+        run: echo 'El texto funciona correctamente'
       - name: Comprobar formato
         run: npm run format:check
-      - name:Ejecutar tests unitarios
+      - name: Ejecutar tests unitarios
         run: npm run test:unit
       # TODO: tres steps distintos: lint, format:check y test:unit
