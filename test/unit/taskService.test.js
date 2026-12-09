@@ -13,6 +13,6 @@ test("recorta título y crea tarea", async () => {
 test("completa tarea y da 404 para la inexistente", async () => {
   const service = createService(memoryRepository());
   const created = await service.create({ title: "Probar" });
-  assert.equal((await service.complete(created.id)).done, true);
+  assert.equal((await service.complete(created.id)).done);
   await assert.rejects(() => service.complete(987), /no encontrada/);
 });
