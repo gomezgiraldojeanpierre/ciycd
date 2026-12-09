@@ -8,26 +8,34 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+      - name: Instalar Node con la version de .nvmrc
+        uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run openapi:lint
-      - run: npm run docs:build
-      - name: Montar sitio
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Validar la especificacion
+        run: npm run openapi:lint
+      - name: Generar la documentacion
+        run: npm run docs:build
+      - name: Montar la carpeta /site
         run: |
           mkdir -p site/api
           cp site-src/index.html site/index.html
           cp dist/docs/index.html site/api/index.html
-      - uses: actions/upload-pages-artifact@v4
+      - name: Subir site como artefacto de pages
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -38,5 +46,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - name: Desplegar el sitio
+        uses: actions/deploy-pages@v4
         id: deployment
