@@ -3,6 +3,8 @@ services:
     name: tasks-api-cicd-demo
     runtime: docker
     plan: free
+    branch: main
+    autoDeployTrigger: checksPass
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
